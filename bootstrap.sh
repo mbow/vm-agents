@@ -46,7 +46,7 @@ fi
 printf '%s  %s\n' "$digest" "$archive" | sha256sum --check --status ||
   die 'Skillshare archive checksum mismatch.'
 tar -xzf "$archive" -C "$tmp" skillshare
-install -m 0755 "$tmp/skillshare" "$here/refresh.sh" "$here/verify.sh" "$state/bin/"
+install -m 0755 "$tmp/skillshare" "$here/refresh.sh" "$here/verify.sh" "$here/superpowers.sh" "$state/bin/"
 if [[ "$current" != "$resolved" ]]; then
   # Clone negotiates the remote object format. Git init would assume SHA-1.
   GIT_TERMINAL_PROMPT=0 timeout 60s git clone -q --bare --no-local --single-branch \
@@ -58,7 +58,7 @@ if [[ "$current" != "$resolved" ]]; then
   mv -- "$tmp/source.git" "$repo"
 fi
 exec 9<&-
-"$state/bin/refresh.sh"
+VM_AGENTS_BOOTSTRAP=1 "$state/bin/refresh.sh"
 if ! "$automate"; then exit 0; fi
 
 # An interactive login requests a refresh. The timer also covers long-lived T3 sessions.

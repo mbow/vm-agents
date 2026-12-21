@@ -28,7 +28,17 @@ The optional `--automate` flag adds one block to your Bash login profile and ena
 | Claude Code | `~/.claude/skills/` |
 | Antigravity in T3 | `~/.gemini/config/skills/` |
 
-Publish [shared skills](skills/README.md) once. For [Impeccable](third-party/impeccable/SOURCE.md), each provider gets its own upstream instructions from the same release. The sync installs skill files only. Project hooks, local consent and approvals stay in the projects where you enable them. A local project edition can take precedence over a global copy.
+Publish [shared skills](skills/README.md) once. For [Impeccable](third-party/impeccable/SOURCE.md), each provider gets its own upstream instructions from the same release. Impeccable project hooks, local consent and approvals stay in the projects where you enable them. A local project edition can take precedence over a global copy.
+
+## Superpowers 7.1.0
+
+All 15 [Superpowers skills](third-party/superpowers/SOURCE.md) use identical, unmodified directories on all three agents. Invoke standalone skills by their bare names, for example `brainstorming` for `superpowers:brainstorming`. Avoid also installing the marketplace plugin. The provider mappings are in [using-superpowers/references](skills/using-superpowers/references).
+
+- **Claude Code** gets a user-level `SessionStart` hook on startup, clear and compact. The installer merges one entry into `~/.claude/settings.json` and keeps existing hooks. The local adapter runs the pinned upstream hook, returns Claude's nested context format and explains bare skill names. Workspace trust still applies. The installer stops on a conflicting hook, an enabled Superpowers plugin or disabled hooks.
+- **Codex** follows [upstream's hook-free packaging](https://github.com/obra/superpowers/blob/v7.1.0/.codex-plugin/plugin.json). Use `$using-superpowers` to request the workflow explicitly. Subagent workflows need an agent session with multi-agent tools.
+- **Antigravity** uses [the skill description at startup](https://github.com/obra/superpowers/tree/v7.1.0#antigravity). T3 discovers the real copies in `~/.gemini/config/skills`. No separate hook or rules file is needed.
+
+On VMs installed before this integration, run `git pull --ff-only && ./bootstrap.sh --automate` once in your checkout to install the new Claude adapter. Older refresh scripts sync skill files alone. Start a fresh agent session after installation. Verify with `./verify.sh`. The optional brainstorming visual companion uses Node.js and loads a remote logo. Rendering Graphviz diagrams also needs `dot`.
 
 ## Safety and recovery
 
@@ -44,4 +54,4 @@ printf 'Reference copy in %s\n' "$restore/skills"
 
 To stop automatic updates, disable the timer with `systemctl --user disable --now refresh-skills.timer` and remove the marked skill-pack block from the login profile printed by bootstrap. This leaves installed files intact.
 
-Run `bash tests/skill-pack.sh` to test in disposable homes against temporary local Git repositories.
+Run `bash tests/skill-pack.sh` and `bash tests/superpowers.sh` to test in disposable homes against temporary local Git repositories.

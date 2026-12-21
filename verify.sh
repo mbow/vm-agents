@@ -2,6 +2,9 @@
 # Compare installed files to the last verified Git commit, without network access.
 set -euo pipefail
 
+# shellcheck source=superpowers.sh
+source "$(dirname -- "${BASH_SOURCE[0]}")/superpowers.sh"
+
 state="$HOME/.local/share/skill-pack"
 repo="$state/source.git"
 receipt=refs/skill-pack/verified
@@ -41,6 +44,7 @@ extract_skills() {
   [[ ! -L "$out/skills" ]] || die 'The skills root cannot be a link.'
   [[ -d "$out/skills" ]] || return 0
   [[ -z $(find "$out/skills" -type l -print -quit) ]] || die "Symlink in release $commit"
+  extract_superpowers "$commit" "$out"
   for provider in "${providers[@]}"; do mkdir -p "$out/$provider/skills"; done
   # Match hidden entries too. Skillshare can install them.
   shopt -s dotglob nullglob
@@ -106,5 +110,6 @@ if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
   [[ -n "$verified" ]] || die 'No release has been installed and verified yet.'
   extract_skills "$verified" "$work/current"
   verify_trees "$work/current"
+  superpowers_hook "$work/current" check
   report_verified "$work/current" "$verified"
 fi

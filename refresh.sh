@@ -22,6 +22,8 @@ timeout 30s git --git-dir="$repo" fetch -q --no-tags origin refs/heads/main ||
   die 'Cannot fetch main. Local skills were left unchanged.'
 next=$(source_git rev-parse --verify 'FETCH_HEAD^{commit}')
 if [[ "$next" == "$verified" ]]; then
+  if [[ ${VM_AGENTS_BOOTSTRAP:-} == 1 ]]; then superpowers_hook "$work/current" install; fi
+  superpowers_hook "$work/current" check
   report_verified "$work/current" "$verified"
   exit 0
 fi
@@ -67,6 +69,7 @@ stage_release() {
 }
 cd "$work"
 stage_release
+superpowers_hook "$work/new" preflight
 sync_copies
 
 # Skillshare's checksum misses changes to executable bits alone. Only reconcile
@@ -92,5 +95,7 @@ if [[ -n "$verified" ]]; then
     done
   done < <(comm -23 "$work/current/names" "$work/new/names")
 fi
+superpowers_hook "$work/new" install
+superpowers_hook "$work/new" check
 source_git update-ref "$receipt" "$next"
 report_verified "$work/new" "$next"
