@@ -30,6 +30,10 @@ The optional `--automate` flag adds one block to your Bash login profile and ena
 
 Publish [shared skills](skills/README.md) once. For [Impeccable](third-party/impeccable/SOURCE.md), each provider gets its own upstream instructions from the same release. Impeccable project hooks, local consent and approvals stay in the projects where you enable them. A local project edition can take precedence over a global copy.
 
+## Godot 4.8
+
+[Eight Godot skills](third-party/godot/SOURCE.md) cover 3D scenes, nodes, shaders, resources, physics, signals, UI and headless tests. Six contain only Markdown. The static project checker and headless scene checker are manual tools for trusted projects.
+
 ## Rust Skills 1.7.0
 
 [Example-based Rust guidance](third-party/rust-skills/SOURCE.md) is available to all three agents as `rust-skills`. Ask for a Rust code review or call the skill explicitly. The index links to 268 rules stored locally.
